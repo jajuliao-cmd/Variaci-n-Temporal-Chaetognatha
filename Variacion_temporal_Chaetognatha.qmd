@@ -1,11 +1,12 @@
 ---
-title: "Variación temporal de gusanos flecha (Chaetognatha) en aguas costeras del departamento del Atlántico Caribe colombiano"
+title: "Variación temporal de gusanos flecha (Chaetognatha) en aguas costeras del departamento del Atlántico, Caribe colombiano"
 author: "Joel Adryan Juliao Romero"
 format:
   html:
     toc: true
     code-fold: true
     self-contained: true
+    embed-resources: true
 lang: es
 editor: visual
 bibliography: references.bib
@@ -21,17 +22,23 @@ Los quetognatos, conocidos comúnmente como gusanos flecha debido a su cuerpo al
 
 Actualmente hay un total de 132 especies aceptadas dentro del filo Chaetognatha (WoRMS, 2026), de las cuales se estima la presencia de 15 en el mar Caribe colombiano. Entre los estudios, se destaca la única caracterización publicada para el departamento del Atlántico y se obtuvo durante la expedición Rosaura de 1937 a unos 50 km de Puerto Colombia [@colman1959]. No obstante, es necesario recalcar que dicha expedición fue realizada en múltiples estaciones repartidas en todo el océano Atlántico occidental y, de esta manera, hasta el día de hoy no existe un trabajo específico enfocado en analizar a profundidad la distribución de las especies en el Caribe colombiano, así como los factores ecológicos y fisicoquímicos de importancia que pueden influenciar en las mismas.
 
-Factores como la variación en la salinidad y temperatura pueden influir en las poblaciones de quetognatos [@stone2023], siendo estos cambios usuales durante el año, condicionados por los periodos climáticos que se presentan en el Caribe colombiano. Considerando estos parámetros y la importancia de los quetognatos dentro de la cadena trófica, se establece la siguiente pregunta: ¿Cómo influye la temperatura y los periodos climáticos en la densidad y el desarrollo de las especies de quetognatos presentes en aguas someras de un ambiente tropical?
+Factores como la variación en la salinidad y la temperatura pueden influir en las poblaciones de quetognatos [@stone2023]. Considerando estos parámetros y la importancia de los quetognatos dentro de la cadena trófica y como bioindicadores, en este trabajo se busca responder la siguiente pregunta: ¿cómo influye la temperatura en la densidad y el desarrollo de las especies de quetognatos presentes en aguas someras de un ambiente tropical a lo largo de un periodo anual?
 
 ## Metodología
 
 ### Origen de los datos
 
-Los datos provienen de una serie de muestreos en aguas costeras del departamento del Atlántico (Caribe colombiano), especificamente la Marina de Puerto Velero, durante un ciclo anual, entre agosto de 2025 y julio de 2026. Cada mes se hicieron dos arrastres horizontales con una red de 300 micras de zooplancton, ambos el mismo día y en la segunda semana del mes, para un total de 24 arrastres. En cada arrastre se registró el volumen de agua filtrado (m³) con un flujómetro Hydro-Bios.
+Los datos provienen de la investigación realizada en aguas costeras del departamento del Atlántico (Caribe colombiano) durante un ciclo anual, entre agosto de 2025 y julio de 2026. Cada mes se hicieron dos arrastres horizontales de zooplancton en la Marina de Puerto Velero, Tubará, a 0,3 m de profundidad con una red de 300 micras de ojo de malla. En cada arrastre se registró el volumen de agua filtrado (m³).
 
-Las muestras se submuestrearon con un fraccionador Folsom. Los quetognatos de la fracción contada se identificaron y se clasificaron en tres estadios de madurez (I, II y III), y el conteo se extrapoló a la muestra completa considerando la dilusión con el Folsom. Algunos individuos rotos o imposibles de identificar quedaron a nivel de familia (Sagittidae), y los estadios I y II de *Parasagitta* solo se identificaron hasta género (*Parasagitta* spp.); *P. friderici* y *P. tenuis* se separaron únicamente en el estadio III. A los individuos intactos se les midió la longitud total (mm).
+Las muestras se submuestrearon con un fraccionador Folsom. Los quetognatos de la fracción contada se identificaron y se clasificaron en tres estadios de madurez, y el conteo se extrapoló a la muestra completa:
 
-La temperatura superficial del agua provino de un registro continuo cada dos horas durante el mismo período haciendo uso de un registrador HOBO Pendant. Los meses se agruparon en tres períodos climáticos: húmedo (agosto a noviembre), seco (diciembre a abril) y de transición (mayo a julio).
+- **Estadio I (inmaduro):** no se observan ovarios ni vesículas seminales.
+- **Estadio II (inicio de madurez):** ovarios pequeños.
+- **Estadio III (maduro):** vesículas seminales y ovarios con varios óvulos.
+
+Algunos individuos rotos o imposibles de identificar quedaron a nivel de familia (Sagittidae), y los estadios I y II de *Parasagitta* solo se identificaron hasta género (*Parasagitta* spp.); *P. friderici* y *P. tenuis* se separaron únicamente en el estadio III. Por esta razón, en los análisis *Parasagitta* se trabajó a nivel de género. A los individuos intactos se les midió la longitud total (mm).
+
+La temperatura superficial del agua provino de un registro continuo durante el mismo período, tomándola automáticamente cada dos horas con un HOBO pendant amarrado a 0,7 m de profundidad en un pilote de la Marina.
 
 ### Variables
 
@@ -41,212 +48,271 @@ La temperatura superficial del agua provino de un registro continuo cada dos hor
 #| echo: false
 library(knitr)
 data.frame(
-  Variable = c("Mes", "Arrastre", "Período climático", "Taxón", "Estadio de madurez",
-               "Condición del individuo", "Volumen filtrado", "Conteo extrapolado",
-               "Densidad", "Temperatura superficial", "Longitud total"),
+  Variable = c("Mes", "Arrastre", "Taxón", "Estadio de madurez", "Condición del individuo",
+               "Volumen filtrado", "Conteo extrapolado", "Densidad", "Temperatura superficial",
+               "Temperatura previa", "Longitud total"),
   Tipo = c("Categórica", "Categórica", "Categórica", "Categórica", "Categórica",
-           "Categórica", "Numérica", "Numérica", "Numérica", "Numérica", "Numérica"),
-  `Unidad o categorías` = c("Agosto a julio", "1 y 2", "Húmedo, seco, de transición",
-                            "Especie, género o familia", "I, II, III", "Intacto, roto",
-                            "m³", "Número de individuos", "ind m⁻³", "°C", "mm"),
+           "Numérica", "Numérica", "Numérica", "Numérica", "Numérica", "Numérica"),
+  `Unidad o categorías` = c("Agosto a julio", "1 y 2", "Especie, género o familia", "I, II, III",
+                            "Intacto, roto", "m³", "Número de individuos", "ind m⁻³", "°C",
+                            "°C (promedio de los 30 días previos al arrastre)", "mm"),
   check.names = FALSE) |>
   kable(align = "lll")
 ```
 
 ### Proceso de limpieza
 
-Primero se cargaron los paquetes y se definieron los colores, el orden de los meses y los períodos.
+Primero se cargaron los paquetes y se definieron los colores, el orden de los meses y algunas funciones para presentar las tablas.
 
 ```{r}
 #| label: paquetes
-library(tidyverse)   # manejo de datos y gráficos
-library(readxl)      # leer archivos de Excel
-library(lubridate)   # fechas
-library(ggtext)      # cursivas
+library(tidyverse)   
+library(readxl)      
+library(lubridate)   
+library(ggtext)      
+library(glmmTMB)     
+library(lmerTest)    
+library(emmeans)     
 
-options(OutDec = ",")                              # coma como separador decimal
+options(OutDec = ",")                              
 theme_set(theme_bw(base_family = "Times New Roman"))
 
 meses <- c("Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre", "Enero",
            "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio")
-periodos <- c("Húmedo", "Seco", "de Transición")
-colores_periodo <- c("Húmedo" = "#9ECAE1", "Seco" = "#FDBE85", "de Transición" = "#A1D99B")
-colores_estadio <- c("I" = "#CBC9E2", "II" = "#9E9AC8", "III" = "#54278F")
+mes_calendario <- c(8, 9, 10, 11, 12, 1, 2, 3, 4, 5, 6, 7)    
+fechas_arrastre <- as.Date(c("2025-08-16", "2025-09-13", "2025-10-11", "2025-11-07", "2025-12-06", "2026-01-06",
+                             "2026-02-07", "2026-03-07", "2026-04-06", "2026-05-09", "2026-06-13", "2026-07-11"))
+names(fechas_arrastre) <- meses
 
-# Nombres científicos en cursiva
+colores_estadio <- c("I" = "#CBC9E2", "II" = "#9E9AC8", "III" = "#54278F")
+colores_taxon <- c("Sagitta bipunctata" = "#0072B2", "Parasagitta spp. (I-II)" = "#E31A1C",
+                   "Decipisagitta decipiens" = "#009E73", "Parasagitta friderici" = "#99000D",
+                   "Flaccisagitta enflata" = "#CC79A7", "Krohnitta subtilis" = "#8C510A",
+                   "Parasagitta tenuis" = "#FB9A99", "Aidanosagitta neglecta" = "#17BECF",
+                   "Ferosagitta hispida" = "#F0E442", "Sagittidae (sin identificar)" = "#999999")
+
+
+colores_grupo <- c("Total" = "grey35", "Sagitta bipunctata" = "#0072B2", "Parasagitta spp." = "#E31A1C",
+                   "Decipisagitta decipiens" = "#009E73", "Flaccisagitta enflata" = "#CC79A7",
+                   "Krohnitta subtilis" = "#8C510A")
+
+
 cursiva <- function(x) {
-  ifelse(str_starts(x, "Parasagitta spp"), str_replace(x, "Parasagitta", "*Parasagitta*"),
-         ifelse(str_starts(x, "Sagittidae"), x, paste0("*", x, "*")))
+  case_when(str_starts(x, "Parasagitta spp") ~ str_replace(x, "Parasagitta", "*Parasagitta*"),
+            str_starts(x, "Sagittidae|Total|Todos") ~ x,
+            TRUE ~ paste0("*", x, "*"))
 }
+
+
+tabla <- function(x, ...) kable(x, digits = 2, format.args = list(decimal.mark = ","), ...)
+valor_p <- function(p) ifelse(p < 0.001, "< 0,001", format(round(p, 3), nsmall = 3, decimal.mark = ","))
 ```
 
-Luego se leyeron los tres sets de datos (Densidad, longitud y temperatura), se cambiaron los nombres de las columnas y se ordenaron los datos.
+Luego se leyeron los datos, se cambiaron los nombres de las columnas y se ordenaron los datos. La temperatura se resumió en un promedio diario y, para cada arrastre, se calculó la temperatura previa: el promedio de los promedios diarios de los 30 días anteriores al arrastre (incluido ese día), exigiendo que existiera al menos el 80 % de los días. El arrastre de agosto coincide con el inicio del registro de temperatura, de modo que no tiene días previos y queda sin temperatura previa; los análisis de temperatura usan entonces 22 arrastres (11 meses). La temperatura previa se centró en su promedio (`Tc`) para que el modelo estime el efecto a partir de la temperatura media del estudio.
 
 ```{r}
 #| label: limpieza
-# Densidad: una fila por arrastre, taxón y estadio
+
+temp_dia <- read_excel("Datos-Temperatura.xlsx") |>
+  rename(temp = `Temperatura (°C)`) |>
+  mutate(dia = as_date(Fecha)) |>
+  filter(dia >= as.Date("2025-08-16"), dia <= as.Date("2026-07-31")) |>
+  group_by(dia) |>
+  summarise(temp = mean(temp)) |>
+  mutate(mes = factor(meses[match(month(dia), mes_calendario)], levels = meses))
+
+temp_previa <- function(fecha) {
+  x <- filter(temp_dia, dia > fecha - 30, dia <= fecha)
+  if (nrow(x) < 24) NA else mean(x$temp)       
+}
+
 densidad <- read_excel("Datos-Densidad.xlsx") |>
-  rename(arrastre = Muestra, periodo = Periodo, volumen = `Volumen m3`,
-         conteo = `Extrapolación`) |>
+  rename(arrastre = Muestra, volumen = `Volumen m3`, conteo = `Extrapolación`) |>
   mutate(mes = factor(Mes, levels = meses),
-         periodo = factor(periodo, levels = periodos),
          estadio = na_if(as.character(Estadio), ""),
          id = paste(mes, arrastre),
-         # nombre del taxón y nombre a nivel de género
+         
          taxon = case_when(Especie == "Parasagitta spp." ~ "Parasagitta spp. (I-II)",
                            Especie == "Sagittidae" ~ "Sagittidae (sin identificar)",
                            TRUE ~ Especie),
          genero = if_else(str_starts(Especie, "Parasagitta"), "Parasagitta spp.", Especie))
 
-# Una fila por arrastre (24 en total)
 arrastres <- densidad |>
-  distinct(id, mes, arrastre, periodo, volumen)
+  distinct(id, mes, arrastre, volumen) |>
+  mutate(fecha = fechas_arrastre[as.character(mes)],
+         Tpre = map_dbl(fecha, temp_previa),
+         Tc = Tpre - mean(Tpre, na.rm = TRUE))
 
-# Densidad total por arrastre (ind/m3)
 dens_total <- densidad |>
   group_by(id) |>
   summarise(conteo = sum(conteo)) |>
   left_join(arrastres, by = "id") |>
   mutate(densidad = conteo / volumen)
 
-# Densidad por estadio y taxón (solo individuos con estadio conocido);
-# los taxones que no aparecen en un arrastre se completan con cero
-dens_estadio <- densidad |>
-  filter(!is.na(estadio)) |>
-  group_by(id, genero, estadio) |>
+dens_taxon <- densidad |>
+  filter(Especie != "Sagittidae") |>
+  group_by(id, grupo = genero) |>
   summarise(conteo = sum(conteo), .groups = "drop") |>
-  complete(id = arrastres$id, genero, estadio, fill = list(conteo = 0)) |>
+  complete(id = arrastres$id, grupo, fill = list(conteo = 0)) |>
+  bind_rows(mutate(select(dens_total, id, conteo), grupo = "Total")) |>
   left_join(arrastres, by = "id") |>
   mutate(densidad = conteo / volumen)
 
-# Longitud de los individuos intactos
+dens_estadio <- bind_rows(
+  densidad |> filter(!is.na(estadio), Especie != "Sagittidae") |> mutate(grupo = genero),
+  densidad |> filter(!is.na(estadio)) |> mutate(grupo = "Todos (estadio conocido)")) |>
+  group_by(id, grupo, estadio) |>
+  summarise(conteo = sum(conteo), .groups = "drop") |>
+  complete(id = arrastres$id, nesting(grupo, estadio), fill = list(conteo = 0)) |>
+  left_join(arrastres, by = "id") |>
+  mutate(densidad = conteo / volumen)
+
 longitud <- read_excel("Datos-Table1.xlsx") |>
   rename(condicion = `Condición`, longitud = `Long total (mm)`) |>
   filter(condicion == "Intacto", Especie != "Sagittidae", !is.na(longitud)) |>
-  mutate(estadio = factor(Estadio, levels = c("I", "II", "III")),
-         taxon = if_else(Especie == "Parasagitta spp.", "Parasagitta spp. (I-II)", Especie))
-
-# Temperatura: promedio diario, solo del período de muestreo (16 ago 2025 a 31 jul 2026)
-temp_dia <- read_excel("Datos-Temperatura.xlsx") |>
-  rename(temp = `Temperatura (°C)`) |>
-  mutate(dia = as_date(Fecha)) |>
-  filter(dia >= as.Date("2025-08-16"), dia <= as.Date("2026-07-31")) |>
-  group_by(dia) |>
-  summarise(temp = mean(temp))
+  mutate(mes = factor(Mes, levels = meses),
+         id = paste(mes, Muestra),
+         estadio = factor(Estadio, levels = c("I", "II", "III")),
+         taxon = if_else(Especie == "Parasagitta spp.", "Parasagitta spp. (I-II)", Especie),
+         grupo = if_else(str_starts(Especie, "Parasagitta"), "Parasagitta spp.", Especie)) |>
+  left_join(select(arrastres, id, Tc), by = "id")
 ```
 
 ### Análisis de los datos
 
-Los datos se organizaron y analizaron en R. Se calculó estadística descriptiva (media, desviación estándar, mediana, mínimo y máximo) de la temperatura, la densidad y la longitud, por mes, período, taxón y estadio, y los resultados se presentaron en tablas y figuras.
+Los datos se organizaron y analizaron en R 4.6.2. Primero se calculó estadística descriptiva (media, desviación estándar, mínimo y máximo) de la temperatura, la densidad y la longitud, por mes, taxón y estadio, y los resultados se presentaron en tablas y figuras. La densidad se calculó como el conteo extrapolado dividido entre el volumen filtrado (ind m⁻³).
+
+Para las pruebas de hipótesis se usó una misma lógica: se ajustó un modelo que incluye la variable de interés y se comparó con un modelo sin ella mediante una prueba de razón de verosimilitud (LRT). Si el valor p es menor que 0,05, se rechaza la hipótesis nula. Cuando una misma prueba se aplicó a varios taxones, los valores p se corrigieron con el método de Holm. No se aplicó ninguna transformación a los datos de conteo.
+
+- **H1 (densidad entre meses).** Se ajustó un modelo binomial negativo con el conteo extrapolado como respuesta, el logaritmo del volumen filtrado como *offset* (así el modelo describe densidad) y el mes como factor fijo. Se comparó con un modelo sin mes (11 grados de libertad). El modelo binomial negativo se usó porque los conteos son números enteros, con muchos ceros y con una varianza que crece con la media. Se aplicó al total y a los taxones presentes en al menos 8 arrastres. Como los taxones tienen meses con ceros y solo dos arrastres por mes, la variación entre meses se comprobó además con la prueba de Kruskal-Wallis aplicada a la densidad, con el valor p calculado por permutación (10 000 reordenamientos de los arrastres entre meses), que no depende de la distribución de los datos.
+- **H2 (densidad y temperatura).** Se usó el mismo modelo, pero con la temperatura previa (`Tc`) como variable explicativa y el mes como efecto aleatorio, porque los dos arrastres de un mes no son independientes. Se comparó con el modelo sin temperatura (1 grado de libertad). El efecto se expresó como razón de tasas (RR) por °C: el factor por el que se multiplica la densidad al subir 1 °C. No se modeló *Sagitta bipunctata* ni *Decipisagitta decipiens*: la primera tuvo una estimación inestable y la segunda estuvo presente en menos de 8 arrastres.
+- **H3 (estadios y temperatura).** Se modeló el conteo de cada estadio con estadio, temperatura previa y mes y arrastre como efectos aleatorios (los tres estadios de un mismo arrastre no son independientes). Se comparó el modelo sin interacción con el modelo con la interacción estadio × temperatura (2 grados de libertad): si la interacción es significativa, la temperatura afecta de forma distinta a cada estadio.
+- **H4 (longitud).** La longitud se analizó en escala logarítmica con modelos lineales mixtos (el arrastre como efecto aleatorio). La variación entre meses se evaluó con un LRT entre el modelo con estadio y mes y el modelo solo con estadio. El efecto de la temperatura se evaluó con un modelo con estadio, temperatura previa y su interacción (mes y arrastre como efectos aleatorios), y se estimó el cambio porcentual de la longitud por °C en cada estadio. Se incluyeron los estadios con al menos 10 individuos en al menos 5 arrastres.
 
 ## Resultados
-
-```{r}
-#| label: funciones
-#| echo: false
-# Funciones auxiliares: tablas y números con coma decimal
-tabla <- function(x, ...) kable(x, digits = 2, format.args = list(decimal.mark = ","), ...)
-num <- function(x, d = 1) format(round(x, d), nsmall = d, decimal.mark = ",", trim = TRUE)
-```
 
 ### Temperatura superficial
 
 ```{r}
 #| label: tbl-temp
-#| tbl-cap: "Temperatura superficial (°C) por período climático: media y desviación estándar de las medias diarias, mínimo y máximo."
-# Se asigna a cada día el período de su mes
-temp_dia <- temp_dia |>
-  mutate(mes = factor(c("Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto",
-                        "Septiembre", "Octubre", "Noviembre", "Diciembre")[month(dia)], levels = meses)) |>
-  left_join(distinct(arrastres, mes, periodo), by = "mes")
-
+#| tbl-cap: "Temperatura superficial (°C) por mes: media, desviación estándar, mínimo y máximo de los promedios diarios, y temperatura previa (promedio de los 30 días anteriores al arrastre)."
 temp_dia |>
-  group_by(periodo) |>
+  group_by(mes) |>
   summarise(Días = n(), Media = mean(temp), DE = sd(temp), Mínimo = min(temp), Máximo = max(temp)) |>
-  rename(Período = periodo) |>
+  left_join(distinct(arrastres, mes, `Temperatura previa` = Tpre), by = "mes") |>
+  rename(Mes = mes) |>
   tabla()
 ```
 
 ```{r}
-#| label: temp-mes
-#| echo: false
-temp_mes <- temp_dia |> group_by(mes, periodo) |> summarise(media = mean(temp), de = sd(temp), fecha = median(dia), .groups = "drop")
-tm <- temp_mes |> select(mes, media) |> deframe()                  # media mensual con nombre de mes
-tp <- temp_dia |> group_by(periodo) |> summarise(media = mean(temp)) |> deframe()   # media por período
-```
-
-La temperatura superficial diaria varió entre `r num(min(temp_dia$temp), 2)` y `r num(max(temp_dia$temp), 2)` °C (@tbl-temp). Las medias mensuales más altas se registraron en septiembre y octubre (`r num(tm["Septiembre"])` y `r num(tm["Octubre"])` °C) y la más baja en enero (`r num(tm["Enero"])` °C). La temperatura bajó de octubre a enero, se mantuvo entre `r num(min(tm[c("Enero","Febrero","Marzo","Abril")]))` y `r num(max(tm[c("Enero","Febrero","Marzo","Abril")]))` °C de enero a abril y subió en mayo y junio (@fig-temp). Por período, la media fue mayor en el húmedo (`r num(tp["Húmedo"])` °C) y menor en el seco (`r num(tp["Seco"])` °C).
-
-```{r}
 #| label: fig-temp
-#| fig-cap: "Temperatura superficial: promedio diario (línea gris), media mensual con su desviación estándar (puntos negros) y períodos climáticos (colores de fondo)."
+#| fig-cap: "Temperatura superficial: promedio diario (línea gris), media mensual ± desviación estándar de los promedios diarios (puntos y línea negros) y fecha de los arrastres (líneas rojas discontinuas)."
 #| fig-width: 9
 #| fig-height: 4
-# Rectángulos de fondo con los períodos climáticos
-fondo <- data.frame(periodo = periodos,
-                    inicio = as.Date(c("2025-08-01", "2025-12-01", "2026-05-01")),
-                    fin = as.Date(c("2025-12-01", "2026-05-01", "2026-08-01")))
+temp_mes <- temp_dia |>
+  group_by(mes) |>
+  summarise(media = mean(temp), de = sd(temp), fecha = median(dia))
 
 ggplot() +
-  geom_rect(data = fondo, aes(xmin = inicio, xmax = fin, ymin = -Inf, ymax = Inf, fill = periodo)) +
-  geom_line(data = temp_dia, aes(dia, temp), colour = "grey40") +
+  geom_vline(xintercept = fechas_arrastre, colour = "#FF0000", linetype = "dashed") +
+  geom_line(data = temp_dia, aes(dia, temp), colour = "grey60") +
   geom_errorbar(data = temp_mes, aes(fecha, ymin = media - de, ymax = media + de), width = 5) +
   geom_line(data = temp_mes, aes(fecha, media)) +
   geom_point(data = temp_mes, aes(fecha, media)) +
-  scale_fill_manual(values = colores_periodo, breaks = periodos, name = "Período") +
   scale_x_date(date_breaks = "1 month", date_labels = "%b", expand = c(0, 0)) +
-  labs(x = "Mes", y = "Temperatura superficial (°C)") +
-  theme(legend.position = "bottom")
+  labs(x = "Mes", y = "Temperatura superficial (°C)")
 ```
 
-### Densidad total
+La temperatura media diaria varió entre 26,2 y 31,3 °C durante el estudio (@tbl-temp). La media mensual más alta se registró en octubre (30,4 °C) y la más baja en enero (27,1 °C), es decir, la media mensual cambió solo unos 3 °C a lo largo del año. La temperatura descendió de octubre a enero, se mantuvo entre 27,1 y 27,7 °C de enero a abril y volvió a subir en mayo y junio (@fig-temp). La variación dentro del mes fue mayor en junio y marzo (desviación estándar de 1,0 °C) y menor en febrero y mayo (0,3 °C). La temperatura previa (30 días) fue mayor en octubre (30,5 °C) y menor en febrero (26,9 °C).
+
+### Densidad total y variación entre meses (H1)
+
+**H1.** La densidad de quetognatos varía entre los meses del año.
 
 ```{r}
 #| label: tbl-dens-mes
 #| tbl-cap: "Densidad total de quetognatos (ind m⁻³) en cada arrastre y promedio mensual."
 dens_total |>
-  select(mes, periodo, arrastre, densidad) |>
+  select(mes, arrastre, densidad) |>
   pivot_wider(names_from = arrastre, values_from = densidad, names_prefix = "Arrastre ") |>
   mutate(Promedio = (`Arrastre 1` + `Arrastre 2`) / 2) |>
   arrange(mes) |>
-  rename(Mes = mes, Período = periodo) |>
+  rename(Mes = mes) |>
   tabla()
 ```
-
-```{r}
-#| label: tbl-dens-per
-#| tbl-cap: "Densidad total de quetognatos (ind m⁻³) por período climático (n = número de arrastres)."
-dens_total |>
-  group_by(periodo) |>
-  summarise(n = n(), Media = mean(densidad), DE = sd(densidad), Mediana = median(densidad),
-            Mínimo = min(densidad), Máximo = max(densidad)) |>
-  rename(Período = periodo) |>
-  tabla()
-```
-
-```{r}
-#| label: dens-texto
-#| echo: false
-dm <- dens_total |> group_by(mes) |> summarise(d = mean(densidad)) |> deframe()       # promedio por mes
-dp <- dens_total |> group_by(periodo) |> summarise(d = mean(densidad)) |> deframe()   # promedio por período
-```
-
-La densidad total promedio de los 24 arrastres fue de `r num(mean(dens_total$densidad))` ind m⁻³. El menor promedio mensual se observó en agosto (`r num(dm["Agosto"])` ind m⁻³) y el mayor en enero (`r num(dm["Enero"])` ind m⁻³). En el período húmedo los promedios mensuales fueron bajos (de `r num(dm["Agosto"])` a `r num(dm["Noviembre"])` ind m⁻³); en el seco aumentaron en diciembre y enero (`r num(dm["Diciembre"])` y `r num(dm["Enero"])` ind m⁻³) y bajaron en febrero (`r num(dm["Febrero"])` ind m⁻³); en la transición subieron de mayo (`r num(dm["Mayo"])`) a julio (`r num(dm["Julio"])` ind m⁻³). La densidad media por período fue mayor en el seco (`r num(dp["Seco"])`), seguida de la transición (`r num(dp["de Transición"])`) y el húmedo (`r num(dp["Húmedo"])` ind m⁻³) (@tbl-dens-mes, @tbl-dens-per, @fig-dens).
 
 ```{r}
 #| label: fig-dens
-#| fig-cap: "Densidad total de quetognatos por mes. En cada mes, la barra izquierda es el arrastre 1 y la derecha el arrastre 2. Eje y en escala de raíz cuadrada."
-#| fig-width: 10
-#| fig-height: 4.5
-ggplot(dens_total, aes(mes, densidad, fill = periodo, group = arrastre)) +
-  geom_col(position = "dodge", colour = "black") +
-  geom_text(aes(label = round(densidad)), position = position_dodge(width = 0.9), vjust = -0.3, size = 3) +
-  facet_grid(~ periodo, scales = "free_x", space = "free_x") +
-  scale_y_sqrt() +
-  scale_fill_manual(values = colores_periodo) +
-  guides(fill = "none") +
+#| fig-cap: "Densidad total de quetognatos por mes. Los puntos son los dos arrastres de cada mes y la línea une el promedio mensual. Eje y en escala logarítmica."
+#| fig-width: 8
+#| fig-height: 4
+dens_total |>
+  ggplot(aes(mes, densidad, group = 1)) +
+  stat_summary(fun = mean, geom = "line", colour = "grey35") +
+  geom_point(shape = 21, size = 3, fill = "grey35", colour = "black") +
+  scale_y_log10(labels = scales::label_number(big.mark = ".", decimal.mark = ",")) +
+  scale_x_discrete(labels = \(x) str_sub(x, 1, 3)) +
   labs(x = "Mes", y = expression("Densidad total (ind m"^-3*")"))
 ```
+
+La densidad total promedio de los 24 arrastres fue de 162,7 ind m⁻³. El promedio mensual fue menor en agosto (4,2 ind m⁻³) y mayor en enero (1086,4 ind m⁻³) (@tbl-dens-mes, @fig-dens). De agosto a noviembre los promedios fueron bajos (de 4,2 a 54,8 ind m⁻³), aumentaron en diciembre y enero (316,1 y 1086,4 ind m⁻³), bajaron en febrero (7,1 ind m⁻³) y se mantuvieron entre 39,5 y 165,1 ind m⁻³ de marzo a julio. Los dos arrastres de un mismo mes pueden diferir bastante: la mayor diferencia se dio en octubre, donde un arrastre tuvo 5,5 veces la densidad del otro.
+
+Para evaluar si la densidad varió entre meses (H1) se compararon, para el total y para los taxones presentes en al menos 8 arrastres, el modelo con mes y el modelo sin mes (LRT), y además se aplicó la prueba de Kruskal-Wallis con valor p por permutación.
+
+```{r}
+#| label: tbl-h1
+#| tbl-cap: "H1. Variación mensual de la densidad: prueba de razón de verosimilitud (LRT; modelo binomial negativo con mes frente a modelo sin mes, 11 grados de libertad) y prueba de Kruskal-Wallis (KW) con valor p por permutación. Valores p ajustados con el método de Holm entre los cuatro taxones (el total no se ajusta)."
+grupos_h1 <- c("Total", "Flaccisagitta enflata", "Parasagitta spp.", "Krohnitta subtilis", "Sagitta bipunctata")
+
+# Kruskal-Wallis con valor p por permutación: se reparten al azar los arrastres entre los meses
+kruskal_perm <- function(densidad, mes, B = 10000) {
+  H <- function(y) unname(kruskal.test(y, mes)$statistic)
+  H_obs <- H(densidad)
+  H_perm <- replicate(B, H(sample(densidad)))
+  c(H = H_obs, p = (1 + sum(H_perm >= H_obs - 1e-9)) / (B + 1))
+}
+
+set.seed(2026)
+h1 <- map_dfr(grupos_h1, function(g) {
+  d <- filter(dens_taxon, grupo == g)
+  # LRT: modelo binomial negativo con mes frente a modelo sin mes
+  m_nulo <- glmmTMB(conteo ~ 1 + offset(log(volumen)), family = nbinom2, data = d)
+  m_mes <- glmmTMB(conteo ~ mes + offset(log(volumen)), family = nbinom2, data = d)
+  prueba <- anova(m_nulo, m_mes)
+  # Kruskal-Wallis por permutación
+  kw <- kruskal_perm(d$densidad, d$mes)
+  tibble(Grupo = g, `χ²` = prueba$Chisq[2], gl = prueba$`Chi Df`[2], `p LRT` = prueba$`Pr(>Chisq)`[2],
+         H = kw[["H"]], `p KW` = kw[["p"]])
+})
+
+# Holm entre los taxones (el total no entra en la corrección)
+h1$`p LRT ajust.` <- h1$`p LRT`
+h1$`p LRT ajust.`[-1] <- p.adjust(h1$`p LRT`[-1], method = "holm")
+h1$`p KW ajust.` <- h1$`p KW`
+h1$`p KW ajust.`[-1] <- p.adjust(h1$`p KW`[-1], method = "holm")
+
+h1 |>
+  mutate(Grupo = cursiva(Grupo), across(starts_with("p "), valor_p)) |>
+  select(Grupo, `χ²`, gl, `p LRT`, `p LRT ajust.`, H, `p KW`, `p KW ajust.`) |>
+  tabla()
+```
+
+```{r}
+#| label: tbl-dens-taxon
+#| tbl-cap: "Densidad media mensual (ind m⁻³; promedio de los dos arrastres) por taxón."
+dens_taxon |>
+  group_by(mes, grupo) |>
+  summarise(densidad = mean(densidad), .groups = "drop") |>
+  pivot_wider(names_from = grupo, values_from = densidad) |>
+  arrange(mes) |>
+  select(Mes = mes, Total, everything()) |>
+  rename_with(\(x) ifelse(x %in% c("Mes", "Total", "Parasagitta spp."), x,
+                          paste0("*", str_replace(x, "^(.)\\w+ ", "\\1. "), "*"))) |>
+  mutate(Mes = str_sub(Mes, 1, 3)) |>
+  tabla()
+```
+
+La densidad total varió de forma significativa entre meses con ambas pruebas (LRT: χ² = 74,5; gl = 11; p \< 0,001; Kruskal-Wallis: H = 20,8; p \< 0,001) (@tbl-h1). Por taxón, la variación mensual fue significativa con ambas pruebas solo en *F. enflata* (LRT: p ajustado \< 0,001; Kruskal-Wallis: p ajustado = 0,040). En *S. bipunctata*, *Parasagitta* spp. y *K. subtilis* el LRT fue significativo (p ajustado \< 0,001; 0,010 y 0,018, respectivamente), pero Kruskal-Wallis no (p ajustado = 0,059; 0,306 y 0,306). Se rechazó H~0~ para el total y para *F. enflata*, por lo que H1 fue soportada; en los otros tres taxones la evidencia fue parcial, ya que con solo dos arrastres por mes la prueba de Kruskal-Wallis tiene poca potencia. Por taxón (@tbl-dens-taxon), la mayor densidad media mensual de *S. bipunctata* fue en enero (865,4 ind m⁻³), la de *Parasagitta* spp. en julio (165,1 ind m⁻³), y la de *F. enflata* y *K. subtilis* en noviembre (24,5 y 6,9 ind m⁻³). *D. decipiens*, que no se evaluó por estar presente en solo 6 arrastres, tuvo su máximo en diciembre (137,4 ind m⁻³). *F. enflata* no se registró en julio y *Parasagitta* spp. no se registró en agosto, mientras que *S. bipunctata* y *K. subtilis* no tuvieron individuos en seis y cinco meses, respectivamente; por eso los resultados de estos dos taxones deben interpretarse con cautela.
 
 ### Composición taxonómica
 
@@ -269,26 +335,12 @@ composicion_total |>
 ```
 
 ```{r}
-#| label: comp-texto
-#| echo: false
-ct <- composicion_total
-```
-
-`r cursiva(ct$taxon[1])` fue el taxón con mayor contribución a la densidad total (`r num(ct$"Contribución (%)"[1])` %), seguido de `r cursiva(ct$taxon[2])` (`r num(ct$"Contribución (%)"[2])` %); la menor contribución fue la de `r cursiva(ct$taxon[nrow(ct)])` (`r num(ct$"Contribución (%)"[nrow(ct)], 2)` %) (@tbl-comp). Por mes (@fig-comp), *Sagitta bipunctata* predominó de agosto a octubre y en enero (hasta 80 % en este último), y *Parasagitta* spp. (I-II) predominó entre febrero y julio, con hasta 97 % en julio. Los individuos de Sagittidae sin identificar alcanzaron su mayor contribución en septiembre (45 %).
-
-```{r}
 #| label: fig-comp
 #| fig-cap: "Contribución porcentual de cada taxón a la densidad total de cada mes (suma de los dos arrastres). Se muestran los aportes de 7 % o más."
-#| fig-width: 10.5
-#| fig-height: 5.6
-colores_taxon <- c("Sagitta bipunctata" = "#0072B2", "Parasagitta spp. (I-II)" = "#E31A1C",
-                   "Decipisagitta decipiens" = "#009E73", "Parasagitta friderici" = "#99000D",
-                   "Flaccisagitta enflata" = "#CC79A7", "Krohnitta subtilis" = "#8C510A",
-                   "Parasagitta tenuis" = "#FB9A99", "Aidanosagitta neglecta" = "#17BECF",
-                   "Ferosagitta hispida" = "#F0E442", "Sagittidae (sin identificar)" = "#999999")
-
+#| fig-width: 9.5
+#| fig-height: 5.2
 porcentaje_mes <- densidad |>
-  group_by(mes, periodo, taxon) |>
+  group_by(mes, taxon) |>
   summarise(dens = sum(conteo / volumen), .groups = "drop") |>
   group_by(mes) |>
   mutate(porcentaje = 100 * dens / sum(dens)) |>
@@ -299,74 +351,154 @@ porcentaje_mes <- densidad |>
 ggplot(porcentaje_mes, aes(mes, porcentaje, fill = taxon)) +
   geom_col(colour = "white") +
   geom_text(aes(label = etiqueta), position = position_stack(vjust = 0.5), colour = "white", size = 3) +
-  facet_grid(~ periodo, scales = "free_x", space = "free_x") +
+  scale_x_discrete(labels = \(x) str_sub(x, 1, 3)) +
   scale_fill_manual(values = colores_taxon, labels = cursiva, name = NULL) +
   labs(x = "Mes", y = "Contribución a la densidad total (%)") +
   theme(legend.position = "bottom", legend.text = element_markdown())
 ```
 
-### Estructura de estadios
+Se identificaron siete taxones (con *Parasagitta* a nivel de género) y una fracción de individuos quedó como Sagittidae sin identificar (@tbl-comp). *S. bipunctata* aportó la mayor parte de la densidad total (46,6 %), seguida de *Parasagitta* spp. (I-II) (20,9 %) y *D. decipiens* (14,6 %); entre las tres suman el 82,1 %. Si se suma todo el género, *Parasagitta* (los estadios I y II más *P. friderici* y *P. tenuis*) representó el 28,6 %. La menor contribución fue la de *A. neglecta* (0,26 %). Por mes (@fig-comp), *S. bipunctata* predominó de agosto a octubre y en enero (hasta 79,7 % en este último) y *Parasagitta* spp. (I-II) predominó de febrero a julio (hasta 97,4 % en julio). En noviembre predominó *F. enflata* (44,6 %) y en diciembre *D. decipiens* (43,5 %). Los individuos de Sagittidae sin identificar alcanzaron su mayor aporte en septiembre (45,4 %).
+
+### Densidad y temperatura (H2)
+
+**H2.** La densidad de quetognatos se relaciona con la temperatura.
+
+Para evaluar si la densidad se relacionó con la temperatura (H2) se compararon, con los 22 arrastres que tienen temperatura previa, el modelo con temperatura y el modelo sin temperatura, ambos con el mes como efecto aleatorio.
 
 ```{r}
-#| label: tbl-est-per
-#| tbl-cap: "Densidad media (ind m⁻³) y porcentaje de cada estadio por período, sumando todos los individuos con estadio conocido."
-dens_estadio |>
-  group_by(id, periodo, estadio) |>
-  summarise(densidad = sum(densidad), .groups = "drop") |>
-  group_by(periodo, estadio) |>
-  summarise(media = mean(densidad), .groups = "drop") |>
-  group_by(periodo) |>
-  mutate(porcentaje = 100 * media / sum(media)) |>
-  ungroup() |>
-  mutate(valor = paste0(num(media), " (", num(porcentaje, 0), " %)")) |>
-  select(Período = periodo, estadio, valor) |>
-  pivot_wider(names_from = estadio, values_from = valor, names_prefix = "Estadio ") |>
-  kable(align = "lrrr")
+#| label: tbl-h2
+#| tbl-cap: "H2. Efecto de la temperatura previa sobre la densidad (modelo binomial negativo mixto): razón de tasas (RR) por °C con su intervalo de confianza del 95 % y prueba de razón de verosimilitud (1 grado de libertad). Valor p ajustado con Holm entre los tres taxones (el total no se ajusta)."
+grupos_h2 <- c("Total", "Flaccisagitta enflata", "Parasagitta spp.", "Krohnitta subtilis")
+
+modelos_h2 <- map(set_names(grupos_h2), function(g) {
+  d <- filter(dens_taxon, grupo == g, !is.na(Tc))
+  list(nulo = glmmTMB(conteo ~ 1 + offset(log(volumen)) + (1 | mes), family = nbinom2, data = d),
+       temp = glmmTMB(conteo ~ Tc + offset(log(volumen)) + (1 | mes), family = nbinom2, data = d))
+})
+
+h2 <- imap_dfr(modelos_h2, function(m, g) {
+  prueba <- anova(m$nulo, m$temp)
+  ic <- exp(confint(m$temp)["Tc", ])          
+  tibble(Grupo = g, RR = ic[3], `IC inferior` = ic[1], `IC superior` = ic[2],
+         `χ²` = prueba$Chisq[2], p = prueba$`Pr(>Chisq)`[2])
+})
+
+h2$p_ajustado <- h2$p
+h2$p_ajustado[-1] <- p.adjust(h2$p[-1], method = "holm")
+
+h2 |>
+  mutate(Grupo = cursiva(Grupo), p = valor_p(p), `p ajustado` = valor_p(p_ajustado)) |>
+  select(-p_ajustado) |>
+  tabla()
 ```
+
+```{r}
+#| label: fig-h2
+#| fig-cap: "Densidad por arrastre frente a la temperatura previa (puntos) y densidad estimada por el modelo con su intervalo de confianza del 95 % (línea y banda). Eje y en escala de raíz cuadrada y diferente en cada panel."
+#| fig-width: 9
+#| fig-height: 6
+# Densidad estimada por el modelo en una secuencia de temperaturas (efecto fijo, volumen = 1 m3)
+temp_media <- mean(arrastres$Tpre, na.rm = TRUE)
+nuevos <- tibble(Tc = seq(min(arrastres$Tc, na.rm = TRUE), max(arrastres$Tc, na.rm = TRUE), length.out = 50),
+                 volumen = 1, mes = factor("Agosto", levels = meses))
+curvas <- imap_dfr(modelos_h2, function(m, g) {
+  p <- predict(m$temp, newdata = nuevos, se.fit = TRUE, re.form = NA, type = "link", allow.new.levels = TRUE)
+  tibble(grupo = g, Tpre = nuevos$Tc + temp_media, densidad = exp(p$fit),
+         inf = exp(p$fit - 1.96 * p$se.fit), sup = exp(p$fit + 1.96 * p$se.fit))
+})
+puntos <- dens_taxon |> filter(grupo %in% grupos_h2, !is.na(Tpre))
+niveles <- grupos_h2
+
+ggplot() +
+  geom_ribbon(data = curvas, aes(Tpre, ymin = inf, ymax = sup, fill = grupo), alpha = 0.2) +
+  geom_line(data = curvas, aes(Tpre, densidad, colour = grupo)) +
+  geom_point(data = puntos, aes(Tpre, densidad, fill = grupo), shape = 21, size = 2.5) +
+  facet_wrap(~ factor(grupo, levels = niveles), scales = "free_y", labeller = as_labeller(\(x) cursiva(x))) +
+  coord_cartesian(ylim = c(0, NA)) +
+  scale_y_sqrt() +
+  scale_fill_manual(values = colores_grupo) +
+  scale_colour_manual(values = colores_grupo) +
+  guides(fill = "none", colour = "none") +
+  theme(strip.text = element_markdown()) +
+  labs(x = "Temperatura previa, 30 días (°C)", y = expression("Densidad (ind m"^-3*")"))
+```
+
+La temperatura previa no explicó la variación de la densidad (H2). Para la densidad total, el cambio por °C fue prácticamente nulo (RR = 1,00; IC 95 %: 0,52–1,91; p = 0,994) (@tbl-h2, @fig-h2). Ningún taxón mostró un efecto significativo tras el ajuste: la razón de tasas fue más alta en *K. subtilis* (RR = 4,86; IC 95 %: 0,72–32,79; p ajustado = 0,377) y más baja en *Parasagitta* spp. (RR = 0,57; IC 95 %: 0,21–1,56; p ajustado = 0,576). Los intervalos de confianza son amplios e incluyen el valor 1 en todos los casos, de modo que los datos no permiten descartar efectos moderados, pero tampoco los respaldan. No se rechazó H~0~ y H2 no fue soportada. Además, el mes de mayor densidad (enero) fue uno de los de menor temperatura previa, por lo que la variación mensual encontrada en H1 no se asocia con la temperatura.
+
+### Estructura de estadios y temperatura (H3)
+
+**H3.** La estructura de estadios cambia con la temperatura.
 
 ```{r}
 #| label: tbl-est-tax
 #| tbl-cap: "Densidad media anual (ind m⁻³; 24 arrastres) por estadio y taxón."
 dens_estadio |>
-  filter(genero != "Sagittidae") |>       # la tabla es por taxón: se excluye la familia sin identificar
-  group_by(genero, estadio) |>
+  filter(!str_starts(grupo, "Todos")) |>
+  group_by(grupo, estadio) |>
   summarise(media = mean(densidad), .groups = "drop") |>
-  pivot_wider(names_from = estadio, values_from = media, names_prefix = "Estadio ") |>
-  mutate(Total = `Estadio I` + `Estadio II` + `Estadio III`, Taxón = cursiva(genero)) |>
+  pivot_wider(names_from = estadio, values_from = media, names_prefix = "Estadio ", values_fill = 0) |>
+  mutate(Total = `Estadio I` + `Estadio II` + `Estadio III`, Taxón = cursiva(grupo)) |>
   arrange(desc(Total)) |>
-  select(Taxón, starts_with("Estadio"), Total) |>
+  select(Taxón, `Estadio I`, `Estadio II`, `Estadio III`, Total) |>
   tabla()
 ```
 
 ```{r}
-#| label: est-texto
-#| echo: false
-est <- dens_estadio |> group_by(id, periodo, estadio) |> summarise(d = sum(densidad), .groups = "drop") |>
-  group_by(periodo, estadio) |> summarise(m = mean(d), .groups = "drop") |> group_by(periodo) |> mutate(p = 100 * m / sum(m))
-e3 <- filter(est, estadio == "III")
+#| label: fig-est
+#| fig-cap: "Proporción de cada estadio en la densidad de cada mes (promedio de los dos arrastres). Sin barra: mes sin individuos del taxón con estadio conocido."
+#| fig-width: 9
+#| fig-height: 8
+grupos_est <- c("Todos (estadio conocido)", "Parasagitta spp.", "Sagitta bipunctata", "Flaccisagitta enflata")
+
+dens_estadio |>
+  filter(grupo %in% grupos_est) |>
+  group_by(grupo, mes, id) |>
+  mutate(total = sum(conteo)) |>
+  filter(total > 0) |>                                   
+  mutate(proporcion = 100 * conteo / total) |>
+  group_by(grupo, mes, estadio) |>
+  summarise(proporcion = mean(proporcion), .groups = "drop") |>
+  mutate(grupo = factor(grupo, levels = grupos_est), estadio = factor(estadio, levels = c("III", "II", "I"))) |>
+  ggplot(aes(mes, proporcion, fill = estadio)) +
+  geom_col(colour = "black", linewidth = 0.2) +
+  facet_wrap(~ grupo, ncol = 1, labeller = as_labeller(\(x) cursiva(x))) +
+  scale_x_discrete(labels = \(x) str_sub(x, 1, 3), drop = FALSE) +
+  scale_fill_manual(values = colores_estadio, name = "Estadio", breaks = c("I", "II", "III")) +
+  theme(legend.position = "bottom", strip.text = element_markdown()) +
+  labs(x = "Mes", y = "Proporción de la densidad (%)")
 ```
 
-El estadio II fue el más abundante en los tres períodos (`r num(min(filter(est, estadio == "II")$p), 0)` % a `r num(max(filter(est, estadio == "II")$p), 0)` % de los individuos). El estadio III tuvo su mayor densidad en el período seco (`r num(e3$m[e3$periodo == "Seco"])` ind m⁻³, `r num(e3$p[e3$periodo == "Seco"], 0)` %) y su menor densidad en el húmedo (`r num(e3$m[e3$periodo == "Húmedo"])` ind m⁻³); en la transición fue `r num(e3$m[e3$periodo == "de Transición"])` ind m⁻³ (`r num(e3$p[e3$periodo == "de Transición"], 0)` %). El estadio I fue más abundante en la transición y en el seco que en el húmedo (@tbl-est-per). Por taxón, *Sagitta bipunctata* y *Parasagitta* spp. tuvieron las mayores densidades en los tres estadios (@tbl-est-tax, @fig-est).
+Para evaluar si la estructura de estadios cambió con la temperatura (H3) se probó la interacción estadio × temperatura en el total y en los taxones presentes en al menos 8 arrastres.
 
 ```{r}
-#| label: fig-est
-#| fig-cap: "Densidad promedio de los dos arrastres por estadio, taxón y mes. El eje y es diferente en cada taxón."
-#| fig-width: 10
-#| fig-height: 11
-dens_estadio |>
-  filter(genero != "Sagittidae") |>
-  group_by(genero, estadio, mes, periodo) |>
-  summarise(densidad = mean(densidad), .groups = "drop") |>
-  mutate(genero = fct_reorder(cursiva(genero), densidad, .fun = sum, .desc = TRUE)) |>
-  ggplot(aes(mes, densidad, fill = estadio)) +
-  geom_col(colour = "black", linewidth = 0.2) +
-  facet_grid(genero ~ periodo, scales = "free", space = "free_x") +
-  scale_fill_manual(values = colores_estadio, name = "Estadio") +
-  labs(x = "Mes", y = expression("Densidad promedio (ind m"^-3*")")) +
-  theme(legend.position = "bottom", strip.text.y = element_markdown(angle = 0))
+#| label: tbl-h3
+#| tbl-cap: "H3. Prueba de razón de verosimilitud (LRT) de la interacción estadio × temperatura previa sobre la densidad (modelo binomial negativo mixto; 2 grados de libertad). Valor p ajustado con Holm entre los cuatro taxones (el total de individuos con estadio conocido no se ajusta)."
+grupos_h3 <- c("Todos (estadio conocido)", "Flaccisagitta enflata", "Parasagitta spp.", "Krohnitta subtilis", "Sagitta bipunctata")
+
+h3 <- map_dfr(grupos_h3, function(g) {
+  d <- filter(dens_estadio, grupo == g, !is.na(Tc))
+  m_sin <- glmmTMB(conteo ~ estadio + Tc + offset(log(volumen)) + (1 | mes) + (1 | id), family = nbinom2, data = d)
+  m_con <- glmmTMB(conteo ~ estadio * Tc + offset(log(volumen)) + (1 | mes) + (1 | id), family = nbinom2, data = d)
+  prueba <- anova(m_sin, m_con)
+  tibble(Grupo = g, `χ²` = prueba$Chisq[2], gl = prueba$`Chi Df`[2], p = prueba$`Pr(>Chisq)`[2])
+})
+
+h3$p_ajustado <- h3$p
+h3$p_ajustado[-1] <- p.adjust(h3$p[-1], method = "holm")
+
+h3 |>
+  mutate(Grupo = cursiva(Grupo), p = valor_p(p), `p ajustado` = valor_p(p_ajustado)) |>
+  select(-p_ajustado) |>
+  tabla()
 ```
 
-### Longitud de los individuos
+El estadio II fue el más abundante en *S. bipunctata* y *Parasagitta* spp. (44,9 y 23,2 ind m⁻³) y el estadio I el menos abundante (5,7 y 10,9 ind m⁻³); en *D. decipiens* los estadios II y III tuvieron densidades similares (9,1 y 9,8 ind m⁻³) (@tbl-est-tax). En el total de individuos con estadio conocido (@fig-est), el estadio I tuvo su mayor proporción en abril (70,7 %) y la menor en enero (4,5 %); el estadio III tuvo su mayor proporción en diciembre (44,2 %) y la menor en septiembre (2,0 %).
+
+La interacción estadio × temperatura no fue significativa para el total de individuos con estadio conocido (χ² = 0,68; gl = 2; p = 0,710). En los taxones, la interacción fue significativa antes del ajuste en *F. enflata* (p = 0,025) y *Parasagitta* spp. (p = 0,049), pero tras el ajuste de Holm ningún taxón lo fue (p ajustado entre 0,102 y 0,267) (@tbl-h3). No se rechazó H~0~ y H3 no fue soportada: no hubo evidencia de que la temperatura afectara de forma distinta a cada estadio. La estructura de estadios sí cambió a lo largo del año, pero ese cambio no se asoció con la temperatura.
+
+### Longitud y desarrollo (H4)
+
+**H4.** La longitud de los individuos, dentro de cada estadio, varía entre meses y cambia con la temperatura.
 
 ```{r}
 #| label: tbl-long
@@ -382,14 +514,6 @@ longitud |>
 ```
 
 ```{r}
-#| label: long-texto
-#| echo: false
-lt <- longitud |> group_by(taxon) |> summarise(n = n(), mediana = median(longitud)) |> filter(n >= 10) |> arrange(desc(mediana))
-```
-
-Se midieron `r nrow(longitud)` individuos intactos. La mayor longitud mediana fue la de `r cursiva(lt$taxon[1])` (`r num(lt$mediana[1], 2)` mm) y la menor la de `r cursiva(lt$taxon[nrow(lt)])` (`r num(lt$mediana[nrow(lt)], 2)` mm), entre los taxones con 10 o más individuos (@tbl-long). En todos los taxones con más de un estadio, la longitud mediana fue mayor en los estadios más avanzados (@fig-long).
-
-```{r}
 #| label: fig-long
 #| fig-cap: "Longitud total por estadio de madurez y taxón (individuos intactos). El número sobre cada caja es la cantidad de individuos."
 #| fig-width: 9
@@ -397,17 +521,103 @@ Se midieron `r nrow(longitud)` individuos intactos. La mayor longitud mediana fu
 n_est <- longitud |> count(taxon, estadio)
 
 longitud |>
-  mutate(taxon = cursiva(taxon)) |>
   ggplot(aes(estadio, longitud, fill = estadio)) +
   geom_boxplot(outlier.size = 0.8) +
-  geom_text(data = mutate(n_est, taxon = cursiva(taxon)),
-            aes(x = estadio, y = Inf, label = paste0("n = ", n)), vjust = 1.5, size = 3, inherit.aes = FALSE) +
-  facet_wrap(~ taxon, scales = "free_x", ncol = 3) +
+  geom_text(data = n_est, aes(x = estadio, y = Inf, label = paste0("n = ", n)), vjust = 1.5, size = 3, inherit.aes = FALSE) +
+  facet_wrap(~ taxon, scales = "free_x", ncol = 3, labeller = as_labeller(\(x) cursiva(x))) +
   scale_fill_manual(values = colores_estadio) +
   scale_y_continuous(expand = expansion(mult = c(0.02, 0.12))) +
   guides(fill = "none") +
   theme(strip.text = element_markdown()) +
   labs(x = "Estadio", y = "Longitud total (mm)")
 ```
+
+Se midieron 2088 individuos intactos (@tbl-long). Entre los taxones con 10 o más individuos, la mayor longitud mediana fue la de *P. friderici* (5,83 mm, solo estadio III) y la menor la de *K. subtilis* (2,70 mm). En todos los taxones con más de un estadio, la longitud mediana aumentó con el estadio (@fig-long).
+
+#### Variación de la longitud entre meses
+
+Se compararon el modelo con estadio y mes y el modelo solo con estadio. Los modelos incluyen únicamente los estadios con al menos 10 individuos en al menos 5 arrastres, y se aplicaron a los tres taxones con datos suficientes.
+
+```{r}
+#| label: tbl-h4-mes
+#| tbl-cap: "H4. Prueba de razón de verosimilitud (LRT) de la variación mensual de la longitud dentro de cada estadio (modelo lineal mixto con estadio y mes frente a modelo con estadio). Valor p ajustado con Holm entre los tres taxones."
+grupos_h4 <- c("Sagitta bipunctata", "Parasagitta spp.", "Flaccisagitta enflata")
+
+long_modelo <- longitud |>
+  filter(grupo %in% grupos_h4, !is.na(estadio)) |>
+  group_by(grupo, estadio) |>
+  filter(n() >= 10, n_distinct(id) >= 5) |>
+  ungroup() |>
+  mutate(estadio = droplevels(estadio))
+
+h4_mes <- map_dfr(grupos_h4, function(g) {
+  d <- filter(long_modelo, grupo == g) |> mutate(mes = droplevels(mes))
+  m_sin <- lmer(log(longitud) ~ estadio + (1 | id), data = d, REML = FALSE)
+  m_con <- lmer(log(longitud) ~ estadio + mes + (1 | id), data = d, REML = FALSE)
+  prueba <- anova(m_sin, m_con)
+  tibble(Taxón = g, Individuos = nrow(d), Estadios = paste(levels(droplevels(d$estadio)), collapse = "+"),
+         Meses = nlevels(d$mes), `χ²` = prueba$Chisq[2], gl = prueba$Df[2], p = prueba$`Pr(>Chisq)`[2])
+})
+h4_mes$p_ajustado <- p.adjust(h4_mes$p, method = "holm")
+
+h4_mes |>
+  mutate(Taxón = cursiva(Taxón), p = valor_p(p), `p ajustado` = valor_p(p_ajustado)) |>
+  select(-p_ajustado) |>
+  tabla()
+```
+
+#### Influencia de la temperatura sobre la longitud
+
+Se ajustó, para cada taxón, un modelo con estadio, temperatura previa y su interacción. Primero se probó la interacción (¿la temperatura afecta de forma distinta a cada estadio?) con un LRT, y luego se estimó el cambio porcentual de la longitud por °C en cada estadio, con valor p ajustado con Holm entre los estadios del taxón.
+
+```{r}
+#| label: tbl-h4-temp
+#| tbl-cap: "H4. Cambio porcentual de la longitud por °C de temperatura previa en cada estadio (modelo lineal mixto) con su intervalo de confianza del 95 %. Valor p ajustado con Holm entre los estadios de cada taxón."
+h4_temp <- map_dfr(grupos_h4, function(g) {
+  d <- filter(long_modelo, grupo == g, !is.na(Tc)) |> mutate(mes = droplevels(mes))
+  m_sin <- lmer(log(longitud) ~ estadio + Tc + (1 | mes) + (1 | id), data = d)
+  m_con <- lmer(log(longitud) ~ estadio * Tc + (1 | mes) + (1 | id), data = d)
+  interaccion <- anova(update(m_sin, REML = FALSE), update(m_con, REML = FALSE))   
+  pendientes <- summary(emtrends(m_con, ~ estadio, var = "Tc", lmer.df = "satterthwaite"), infer = TRUE)
+  tibble(Taxón = g, Estadio = as.character(pendientes$estadio),
+         `Cambio (%/°C)` = 100 * (exp(pendientes$Tc.trend) - 1),
+         `IC inferior` = 100 * (exp(pendientes$lower.CL) - 1),
+         `IC superior` = 100 * (exp(pendientes$upper.CL) - 1),
+         p = pendientes$p.value, p_ajustado = p.adjust(pendientes$p.value, method = "holm"),
+         p_interaccion = interaccion$`Pr(>Chisq)`[2])
+})
+
+h4_temp |>
+  mutate(Taxón = cursiva(Taxón), p = valor_p(p), `p ajustado` = valor_p(p_ajustado),
+         `p interacción` = valor_p(p_interaccion)) |>
+  select(-p_ajustado, -p_interaccion) |>
+  tabla()
+```
+
+La longitud varió entre meses solo en *Parasagitta* spp. (χ² = 37,0; gl = 10; p ajustado \< 0,001) (@tbl-h4-mes); en *S. bipunctata* y *F. enflata* no hubo diferencias (p ajustado = 0,241 en ambos). En *Parasagitta* spp., la longitud promedio mensual fue mayor en diciembre (4,98 mm) y menor en junio (2,50 mm).
+
+Respecto a la temperatura (@tbl-h4-temp), en *Parasagitta* spp. la interacción estadio × temperatura fue significativa (p \< 0,001): el estadio III fue 12,4 % más corto por cada °C de aumento (IC 95 %: −19,0 a −5,1 %; p ajustado = 0,011), mientras que los estadios I y II no cambiaron de forma significativa (−5,4 % y −3,1 %). En *S. bipunctata* la longitud tendió a disminuir en los tres estadios (entre −6,0 % y −7,7 % por °C), pero ningún efecto fue significativo tras el ajuste (menor p ajustado = 0,061). En *F. enflata* no hubo efecto de la temperatura. Como los dos arrastres de un mes comparten la misma temperatura, este análisis se apoya en 11 valores distintos de temperatura (los meses) y no en el número de individuos medidos. H4 fue soportada de forma parcial: la longitud varió entre meses y disminuyó con la temperatura solo en *Parasagitta* spp. (estadio III); en los otros taxones no se rechazó H~0~.
+
+## Discusión
+
+La variación de la temperatura superficial obtenida en la zona de muestreo es consistente con la climatología de la región, con temperaturas bajas durante el periodo seco y altas en el periodo húmedo [@maza2006; @paramo2011]. Estos cambios están ligados a la oceanografía de la zona, estando la estación seca fuertemente influenciada por la intensidad de los vientos alisios del noreste (NE), los cuales disminuyen en mayo al comenzar el periodo de transición y se pueden reintesificar tras un enfriamiento relativo en las temperaturas, como se observa en la media registrada para julio (27,62 °C) [@andrade2003; @bernal2006]. Los vientos alisios del NE, a su vez, juegan un papel importante en la circulación de las corrientes en el Caribe colombiano, ya que de su intensidad depende la manifestación de la surgencia de La Guajira durante el periodo seco, ocurriendo el efecto contrario durante el periodo húmedo [@andrade2000; @andrade2005; @beier2017].
+
+El aumento de la intensidad de los vientos alisios del NE y, por consecuencia, de la surgencia de La Guajira coincide con el aumento relativo de la densidad de quetognatos en diciembre en el departamento del Atlántico (316,13 ind/m^3^), junto al pico máximo obtenido en enero (1086,38 ind/m^3^). Sin embargo, también se puede observar cómo en los meses siguientes el valor de densidad vuelve a disminuir, aunque las dinámicas oceanográficas generales se sigan manteniendo, por lo que no se puede establecer una relación clara entre la surgencia y la dinámica poblacional de los quetognatos, resaltando la necesidad de seguir profundizando el estudio de las variables oceanográficas junto a la estructura zooplanctónica.
+
+Los individuos de *Parasagitta* spp. no identificados (estadios I-II) probablemente son, en su mayoría, *P. friderici* considerando la dominancia numérica que estos presentaban frente a *P. tenuis* en el estadio III en todos los muestreos donde se obtuvieron. La densidad de individuos de este género tiene una tendencia negativa (aunque no significativa) con relación al aumento de la temperatura. En otras áreas se presenta que estas especies están altamente relacionadas no solo a la temperatura superficial, mas a la salinidad [@Álvarez-Cadena2017] y la abundancia de presas como copépodos [@nogueirajúnior2018; @dolgner2021], por lo que es requerido estudios con más covariables para entender mejor la dinámica que presentan en la costa del departamento y el porqué de sus altas densidades en los meses correspondientes a los periodos seco y de transición. Todo esto, siempre teniendo en cuenta que la respuesta que se presente puede estar ocultada por el análisis a nivel de género (debido a las limitaciones para la identificación de los estadios no desarrollados) y sus tendencias no pueden ser atribuidas a una especie en concreto.
+
+Otra especie cuya variación no puede ser explicada con las variables analizadas es *D. decipiens* considerando su presencia en solo seis de los 24 arrastres. Esta es una especie mesopelágica que suele vivir a profundidades superiores a 200 m y su registro superficial se interpreta como un claro indicador de surgencia costera [@noblezada2008; @al-aidaroos2016]. En el departamento del Atlántico, su aparición se da principalmente durante diciembre (en el cual es la especie dominante) y enero, meses donde, como ya se mencionó, los vientos alisios del NE fuerzan el desplazamiento de las aguas superficiales de la contracorriente del Darién y permiten el ascenso de la surgencia de la Guajira, lo que vendría junto con la fauna mesopelágica asociada [@andrade2005]. Igualmente, su aparición en junio podría estar relacionada con el incremento de los vientos y oleaje reportados por el @dimar2026comunicado desde el 12 al 16 de junio, días que coincidieron con el muestreo realizado ese mes.
+
+Las aguas costeras principalmente presentan una mayor abundancia de quetognatos juveniles debido a su mayor producción, promoviendo el desarrollo y el desove [@ulloa2000; @abundanc2018; @nogueirajúnior2018]. Esto podría explicar la gran densidad de quetognatos en estadio II a través de todos los meses muestreados, siendo el estadio con mayor media en la mayoría de los meses; mientras tanto, el estadio III es solo dominante en el mes de diciembre. A nivel de taxones, los valores de densidad obtenidos para los estadios inmaduros (I + II) de *Parasagitta* spp. permiten sugerir que el reclutamiento en este género podría estar sucediendo de abril a julio, mientras que la coexistencia de los tres estadios en diciembre y enero sugiere un periodo de reproducción [@øresland1985; @daponte2004]. Sin embargo, se requerirían muestreos más continuos durante varias temporadas para poder hacer un seguimiento a mayor profundidad de los estadios y establecer estas épocas.
+
+La longitud media de los quetognatos maduros tiende a disminuir con el aumento de la temperatura, correlacionándose negativamente [@reeve1972; @conway1986; @sotelo2018; @uye2022a]. Esta correlación está regida por una regla de temperatura-tamaño en ectotermos acuáticos, desarrollándose más rápido y madurando antes, pero con una talla de madurez menor a la que se puede observar a menores temperaturas [@evans2019; @audzijonyte2022]. En este trabajo, esto se pudo observar con *Parasagitta* spp., donde se encontró un cambio significativo en la longitud de -12,37 % por cada incremento de 1 °C para los individuos maduros; igualmente, es necesario considerar que estas relaciones suelen presentarse mejor en latitudes donde la variación en la temperatura es mucho más marcada que la observada en un ambiente tropical [@daponte2004a].
+
+Las aguas cálidas también podrían explicar las tallas de madurez obtenidas en la zona de muestreo para las especies (exceptuando *P. tenuis*), considerando que estas son menores a las longitudes registradas en la literatura [@michel1984; @mclelland1989a]. Dicho fenómeno es especialmente observable con los 18 a 25 mm que suelen alcanzar los individuos de *F. enflata* maduros a comparación del rango de 6,9 a 11,8 registrado en este trabajo. Se puede sugerir que lo anterior suceda por un efecto de cohorte o plasticidad altamente relacionado a la regla de temperatura-tamaño, con quetognatos de menores longitudes en el área de estudio debido a las condiciones ambientales [@daponte2004; @uye2022a]. Sin embargo, para plantearlo de manera precisa se requieren estudios donde el intervalo de muestreo sea comparable al tiempo de las generaciones de las especies.
+
+Las especies encontradas en este trabajo concuerdan en gran parte con aquellas en la literatura, además de los nuevos registros para el Caribe colombiano. Para seguir aportando a la taxonomía de quetognatos en el departamento del Atlántico, es necesario la realización de más muestreos en diferentes puntos tanto cerca de la costa, como alejados de esta, presentando un listado más sólido. @colman1959 encontró diez especies en un muestreo a ± 50 km de Puerto Colombia, de estas, siete no fueron encontradas durante este trabajo, posiblemente por la variación espacial de la comunidad. Igualmente, este trabajo resalta la necesidad de seguir consolidando el conocimiento en grupos poco estudiados que cumplen roles importantes dentro de las redes tróficas, como es el caso de los quetognatos y su papel de enlaces entre los distintos niveles.
+
+## Conclusiones
+
+Los quetognatos pelágicos de la zona costera del departamento del Atlántico, en el sector de Tubará, presentan un pico de abundancia relativa en los meses de diciembre y enero. En general, hay una diferencia significativa en los valores de densidad del filo a través de los meses del año; mientras que entre las especies, *F. enflata* es la única que presenta una variación significativa. No hubo evidencia suficiente para establecer la relación entre la variación temporal de los quetognatos y la temperatura superficial del agua. Aunque se presentaron ciertas tendencias de aumento y disminución para los taxones, ninguno de los análisis fue significativo. El estadio con mayor densidad durante todas las temporadas es el II, algo similar a lo observado en otros trabajos realizados en aguas costeras tanto en el Pacífico colombiano como el mar Caribe. Aunque, es posible notar una mayor contribución de los otros estadios en meses específicos del año, como es el caso del estadio III en el mes de diciembre y el estadio I en marzo y abril.
 
 ## Referencias
