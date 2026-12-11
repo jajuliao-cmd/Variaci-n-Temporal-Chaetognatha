@@ -505,7 +505,7 @@ longitud |>
   labs(x = "Estadio", y = "Longitud total (mm)")
 ```
 
-Se midieron 2088 individuos intactos (@tbl-long). Entre los taxones con 10 o más individuos, la mayor longitud mediana fue la de *P. friderici* (5,83 mm, solo estadio III) y la menor la de *K. subtilis* (2,70 mm). En todos los taxones con más de un estadio, la longitud mediana aumentó con el estadio (@fig-long).
+Se midieron 2088 individuos intactos. Entre los taxones con 10 o más individuos, la mayor longitud mediana fue la de *P. friderici* (5,83 mm, solo estadio III) y la menor la de *K. subtilis* (2,70 mm). En todos los taxones con más de un estadio, la longitud mediana aumentó con el estadio (@fig-long).
 
 #### Variación de la longitud entre meses
 
