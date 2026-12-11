@@ -1,6 +1,7 @@
 ---
 title: "Variación temporal de gusanos flecha (Chaetognatha) en aguas costeras del departamento del Atlántico, Caribe colombiano"
-author: "Joel Adryan Juliao Romero"
+author: "Joel Adryan Juliao Romero · C.C. 1001781891"
+date: "12/18/2026"
 format:
   html:
     toc: true
@@ -20,9 +21,9 @@ execute:
 
 Los quetognatos, conocidos comúnmente como gusanos flecha debido a su cuerpo alargado, son animales bilaterales generalmente translucidos, con forma cilíndrica y divididos en tres regiones diferenciadas: cabeza, tronco y cola postanal [@ghirardelli1969]. El filo Chaetognatha figura como un componente importante del zooplancton en cuanto a su abundancia y su papel como enlace entre distintos niveles tróficos, siendo depredadores voraces que a su vez constituyen un grupo significativo dentro de la dieta de las larvas de peces de importancia comercial e invertebrados [@mclelland1989]. Adicionalmente, estos suelen encontrarse como el segundo taxón más abundante en el plancton [@venkataraman2015] y se estima que su biomasa es del 10 % al 30 % con respecto a la de los copépodos, los cuales representan un 35,7 % de la biomasa zooplanctónica a nivel global [@drago2022].
 
-Actualmente hay un total de 132 especies aceptadas dentro del filo Chaetognatha (WoRMS, 2026), de las cuales se estima la presencia de 15 en el mar Caribe colombiano. Entre los estudios, se destaca la única caracterización publicada para el departamento del Atlántico y se obtuvo durante la expedición Rosaura de 1937 a unos 50 km de Puerto Colombia [@colman1959]. No obstante, es necesario recalcar que dicha expedición fue realizada en múltiples estaciones repartidas en todo el océano Atlántico occidental y, de esta manera, hasta el día de hoy no existe un trabajo específico enfocado en analizar a profundidad la distribución de las especies en el Caribe colombiano, así como los factores ecológicos y fisicoquímicos de importancia que pueden influenciar en las mismas.
+Actualmente hay un total de 132 especies aceptadas dentro del filo Chaetognatha [@worms2026chaetognatha], de las cuales se estima la presencia de 15 en el mar Caribe colombiano. Entre los estudios, se destaca la única caracterización publicada para el departamento del Atlántico y se obtuvo durante la expedición Rosaura de 1937 a unos 50 km de Puerto Colombia [@colman1959]. No obstante, es necesario recalcar que dicha expedición fue realizada en múltiples estaciones repartidas en todo el océano Atlántico occidental y, de esta manera, hasta el día de hoy no existe un trabajo específico enfocado en analizar a profundidad la distribución de las especies en el Caribe colombiano, así como los factores ecológicos y fisicoquímicos de importancia que pueden influenciar en las mismas.
 
-Factores como la variación en la salinidad y la temperatura pueden influir en las poblaciones de quetognatos [@stone2023]. Considerando estos parámetros y la importancia de los quetognatos dentro de la cadena trófica y como bioindicadores, en este trabajo se busca responder la siguiente pregunta: ¿cómo influye la temperatura en la densidad y el desarrollo de las especies de quetognatos presentes en aguas someras de un ambiente tropical a lo largo de un periodo anual?
+Factores como la variación en la salinidad y la temperatura pueden influir en las poblaciones de quetognatos [@stone2023]. De esta manera, se espera encontrar mayores densidades de estos durante los meses de lluvia, tomando en cuenta otros estudios realizados en el Caribe [@Álvarez-Cadena2017; @hernández2005]. Considerando estos parámetros y la importancia de los quetognatos dentro de la cadena trófica y como bioindicadores, en este trabajo se busca responder la siguiente pregunta: ¿cómo influye la temperatura en la densidad y el desarrollo de las especies de quetognatos presentes en aguas someras de un ambiente tropical a lo largo de un periodo anual?
 
 ## Metodología
 
@@ -230,18 +231,6 @@ La temperatura media diaria varió entre 26,2 y 31,3 °C durante el estudio (@tb
 **H1.** La densidad de quetognatos varía entre los meses del año.
 
 ```{r}
-#| label: tbl-dens-mes
-#| tbl-cap: "Densidad total de quetognatos (ind m⁻³) en cada arrastre y promedio mensual."
-dens_total |>
-  select(mes, arrastre, densidad) |>
-  pivot_wider(names_from = arrastre, values_from = densidad, names_prefix = "Arrastre ") |>
-  mutate(Promedio = (`Arrastre 1` + `Arrastre 2`) / 2) |>
-  arrange(mes) |>
-  rename(Mes = mes) |>
-  tabla()
-```
-
-```{r}
 #| label: fig-dens
 #| fig-cap: "Densidad total de quetognatos por mes. Los puntos son los dos arrastres de cada mes y la línea une el promedio mensual. Eje y en escala logarítmica."
 #| fig-width: 8
@@ -255,7 +244,7 @@ dens_total |>
   labs(x = "Mes", y = expression("Densidad total (ind m"^-3*")"))
 ```
 
-La densidad total promedio de los 24 arrastres fue de 162,7 ind m⁻³. El promedio mensual fue menor en agosto (4,2 ind m⁻³) y mayor en enero (1086,4 ind m⁻³) (@tbl-dens-mes, @fig-dens). De agosto a noviembre los promedios fueron bajos (de 4,2 a 54,8 ind m⁻³), aumentaron en diciembre y enero (316,1 y 1086,4 ind m⁻³), bajaron en febrero (7,1 ind m⁻³) y se mantuvieron entre 39,5 y 165,1 ind m⁻³ de marzo a julio. Los dos arrastres de un mismo mes pueden diferir bastante: la mayor diferencia se dio en octubre, donde un arrastre tuvo 5,5 veces la densidad del otro.
+La densidad total promedio de los 24 arrastres fue de 162,7 ind m⁻³. El promedio mensual fue menor en agosto (4,2 ind m⁻³) y mayor en enero (1086,4 ind m⁻³) (@fig-dens). De agosto a noviembre los promedios fueron bajos (de 4,2 a 54,8 ind m⁻³), aumentaron en diciembre y enero (316,1 y 1086,4 ind m⁻³), bajaron en febrero (7,1 ind m⁻³) y se mantuvieron entre 39,5 y 165,1 ind m⁻³ de marzo a julio. Los dos arrastres de un mismo mes pueden diferir bastante: la mayor diferencia se dio en octubre, donde un arrastre tuvo 5,5 veces la densidad del otro.
 
 Para evaluar si la densidad varió entre meses (H1) se compararon, para el total y para los taxones presentes en al menos 8 arrastres, el modelo con mes y el modelo sin mes (LRT), y además se aplicó la prueba de Kruskal-Wallis con valor p por permutación.
 
@@ -264,7 +253,6 @@ Para evaluar si la densidad varió entre meses (H1) se compararon, para el total
 #| tbl-cap: "H1. Variación mensual de la densidad: prueba de razón de verosimilitud (LRT; modelo binomial negativo con mes frente a modelo sin mes, 11 grados de libertad) y prueba de Kruskal-Wallis (KW) con valor p por permutación. Valores p ajustados con el método de Holm entre los cuatro taxones (el total no se ajusta)."
 grupos_h1 <- c("Total", "Flaccisagitta enflata", "Parasagitta spp.", "Krohnitta subtilis", "Sagitta bipunctata")
 
-# Kruskal-Wallis con valor p por permutación: se reparten al azar los arrastres entre los meses
 kruskal_perm <- function(densidad, mes, B = 10000) {
   H <- function(y) unname(kruskal.test(y, mes)$statistic)
   H_obs <- H(densidad)
@@ -275,17 +263,15 @@ kruskal_perm <- function(densidad, mes, B = 10000) {
 set.seed(2026)
 h1 <- map_dfr(grupos_h1, function(g) {
   d <- filter(dens_taxon, grupo == g)
-  # LRT: modelo binomial negativo con mes frente a modelo sin mes
   m_nulo <- glmmTMB(conteo ~ 1 + offset(log(volumen)), family = nbinom2, data = d)
   m_mes <- glmmTMB(conteo ~ mes + offset(log(volumen)), family = nbinom2, data = d)
   prueba <- anova(m_nulo, m_mes)
-  # Kruskal-Wallis por permutación
+
   kw <- kruskal_perm(d$densidad, d$mes)
   tibble(Grupo = g, `χ²` = prueba$Chisq[2], gl = prueba$`Chi Df`[2], `p LRT` = prueba$`Pr(>Chisq)`[2],
          H = kw[["H"]], `p KW` = kw[["p"]])
 })
 
-# Holm entre los taxones (el total no entra en la corrección)
 h1$`p LRT ajust.` <- h1$`p LRT`
 h1$`p LRT ajust.`[-1] <- p.adjust(h1$`p LRT`[-1], method = "holm")
 h1$`p KW ajust.` <- h1$`p KW`
@@ -346,7 +332,7 @@ porcentaje_mes <- densidad |>
   mutate(porcentaje = 100 * dens / sum(dens)) |>
   ungroup() |>
   mutate(taxon = factor(taxon, levels = names(colores_taxon)),
-         etiqueta = ifelse(porcentaje >= 7, round(porcentaje), ""))   # solo se rotulan aportes >= 7 %
+         etiqueta = ifelse(porcentaje >= 7, round(porcentaje), ""))   
 
 ggplot(porcentaje_mes, aes(mes, porcentaje, fill = taxon)) +
   geom_col(colour = "white") +
@@ -397,7 +383,7 @@ h2 |>
 #| fig-cap: "Densidad por arrastre frente a la temperatura previa (puntos) y densidad estimada por el modelo con su intervalo de confianza del 95 % (línea y banda). Eje y en escala de raíz cuadrada y diferente en cada panel."
 #| fig-width: 9
 #| fig-height: 6
-# Densidad estimada por el modelo en una secuencia de temperaturas (efecto fijo, volumen = 1 m3)
+
 temp_media <- mean(arrastres$Tpre, na.rm = TRUE)
 nuevos <- tibble(Tc = seq(min(arrastres$Tc, na.rm = TRUE), max(arrastres$Tc, na.rm = TRUE), length.out = 50),
                  volumen = 1, mes = factor("Agosto", levels = meses))
@@ -496,22 +482,9 @@ El estadio II fue el más abundante en *S. bipunctata* y *Parasagitta* spp. (44,
 
 La interacción estadio × temperatura no fue significativa para el total de individuos con estadio conocido (χ² = 0,68; gl = 2; p = 0,710). En los taxones, la interacción fue significativa antes del ajuste en *F. enflata* (p = 0,025) y *Parasagitta* spp. (p = 0,049), pero tras el ajuste de Holm ningún taxón lo fue (p ajustado entre 0,102 y 0,267) (@tbl-h3). No se rechazó H~0~ y H3 no fue soportada: no hubo evidencia de que la temperatura afectara de forma distinta a cada estadio. La estructura de estadios sí cambió a lo largo del año, pero ese cambio no se asoció con la temperatura.
 
-### Longitud y desarrollo (H4)
+### Longitud entre meses y temperatura (H4)
 
 **H4.** La longitud de los individuos, dentro de cada estadio, varía entre meses y cambia con la temperatura.
-
-```{r}
-#| label: tbl-long
-#| tbl-cap: "Longitud total (mm) de los individuos intactos por taxón (todos los estadios), ordenados por la mediana."
-longitud |>
-  group_by(taxon) |>
-  summarise(n = n(), Media = mean(longitud), DE = sd(longitud), Mediana = median(longitud),
-            Mínimo = min(longitud), Máximo = max(longitud)) |>
-  arrange(desc(Mediana)) |>
-  mutate(Taxón = cursiva(taxon)) |>
-  select(Taxón, everything(), -taxon) |>
-  tabla()
-```
 
 ```{r}
 #| label: fig-long
