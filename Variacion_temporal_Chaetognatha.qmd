@@ -181,7 +181,7 @@ longitud <- read_excel("Datos-Table1.xlsx") |>
 
 ### Análisis de los datos
 
-Los datos se organizaron y analizaron en R 4.6.2. Primero se calculó estadística descriptiva (media, desviación estándar, mínimo y máximo) de la temperatura, la densidad y la longitud, por mes, taxón y estadio, y los resultados se presentaron en tablas y figuras. La densidad se calculó como el conteo extrapolado dividido entre el volumen filtrado (ind m⁻³).
+Los datos se organizaron y analizaron en R 4.6.2 con los paquetes glmmTMB, lmerTest y emmeans. Primero se calculó estadística descriptiva (media, desviación estándar, mínimo y máximo) de la temperatura, la densidad y la longitud, por mes, taxón y estadio, y los resultados se presentaron en tablas y figuras. La densidad se calculó como el conteo extrapolado dividido entre el volumen filtrado (ind m⁻³).
 
 Para las pruebas de hipótesis se usó una misma lógica: se ajustó un modelo que incluye la variable de interés y se comparó con un modelo sin ella mediante una prueba de razón de verosimilitud (LRT). Si el valor p es menor que 0,05, se rechaza la hipótesis nula. Cuando una misma prueba se aplicó a varios taxones, los valores p se corrigieron con el método de Holm. No se aplicó ninguna transformación a los datos de conteo.
 
